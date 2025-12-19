@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Endpoint {
+  id           String   @id @default(cuid())
+  name         String
+  path         String   @unique
+  method       String
+  responseBody String
+  statusCode   Int      @default(200)
+  delay        Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
